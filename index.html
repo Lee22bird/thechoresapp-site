@@ -3,111 +3,126 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The Chores — chores get done, kids get paid</title>
-<meta name="description" content="The Chores is a shared household chore and allowance app for families. One list the whole house can see.">
+<title>Alien Media KS — our apps</title>
+<meta name="description" content="Alien Media KS builds simple, private iPhone apps. Check out Shift Clock Ultra and Family Calendar Connect.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://thechoresapp.net/">
-<meta property="og:title" content="The Chores — chores get done, kids get paid">
-<meta property="og:description" content="One shared household chore list for calmer families.">
+<meta property="og:title" content="Alien Media KS — our apps">
+<meta property="og:description" content="Simple, private iPhone apps. Check out our apps.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://thechoresapp.net/">
-<meta property="og:image" content="https://thechoresapp.net/images/og.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --cream:#FAF7F0; --slate:#2F3A3D; --sage:#789685; --sage-deep:#4F6B5B;
-    --gold:#E2B65A; --gold-deep:#7A5A14; --secondary:rgba(47,58,61,.72);
+  :root{
+    --bg:#0a0e1a; --bg2:#0e1526; --card:#131c30; --card-edge:#223049;
+    --ink:#eef2fb; --muted:#9aa6bf; --cyan:#35c9e6; --violet:#6d5cf0;
   }
-  * { margin:0; padding:0; box-sizing:border-box; }
-  body { background:var(--cream); color:var(--slate); font-family:'Nunito',sans-serif;
-         min-height:100svh; display:flex; flex-direction:column; }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{
+    background:
+      radial-gradient(1100px 620px at 78% -8%, rgba(53,201,230,.14), transparent 60%),
+      radial-gradient(900px 560px at 10% 8%, rgba(109,92,240,.16), transparent 58%),
+      linear-gradient(180deg, var(--bg2), var(--bg));
+    color:var(--ink); font-family:'Inter',system-ui,sans-serif;
+    min-height:100svh; display:flex; flex-direction:column;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{width:100%; max-width:1080px; margin:0 auto; padding:0 24px}
 
-  .hero { position:relative; display:flex; align-items:center; min-height:min(86svh, 760px);
-          background:
-            linear-gradient(90deg, var(--cream) 0%, rgba(250,247,240,.9) 30%, rgba(250,247,240,0) 52%),
-            url(images/hero.jpg) right center / cover no-repeat; }
-  .hero-inner { width:100%; max-width:1140px; margin:0 auto; padding:56px 36px; }
-  .hero-copy { max-width:400px; }
-  .icon { width:76px; height:76px; background:var(--sage); border-radius:23px;
-          display:flex; align-items:center; justify-content:center;
-          box-shadow:0 10px 26px rgba(120,150,133,.34); margin-bottom:24px;
-          font-family:'Baloo 2',cursive; font-weight:800; font-size:42px; color:var(--cream); }
-  h1 { font-family:'Baloo 2',cursive; font-weight:800; font-size:58px; letter-spacing:-.015em; line-height:1.02; }
-  h1 .the { display:block; font-size:24px; font-weight:700; }
-  h1 .o { display:inline-flex; width:.62em; height:.62em; background:var(--gold); border-radius:50%;
-          align-items:center; justify-content:center; color:var(--cream); font-size:.34em; vertical-align:-.02em; }
-  .tagline { margin-top:18px; font-size:17.5px; font-weight:600; color:var(--secondary); line-height:1.55; }
-  .soon { margin-top:28px; display:inline-block; background:#FBF1DD; color:var(--gold-deep);
-          font-weight:800; font-size:14px; padding:12px 22px; border-radius:99px; }
-  .hero-img-mobile { display:none; }
+  header.site{display:flex; align-items:center; gap:11px; padding:30px 0 0}
+  .logo{width:34px;height:34px;border-radius:9px;
+    background:conic-gradient(from 210deg, var(--cyan), var(--violet), var(--cyan));
+    box-shadow:0 0 22px rgba(109,92,240,.5)}
+  .brand{font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:17px; letter-spacing:.14em}
+  .brand span{color:var(--cyan)}
 
-  .trust { width:min(900px, calc(100% - 48px)); margin:0 auto; padding:34px 38px;
-           display:grid; grid-template-columns:auto 1fr; gap:24px; align-items:start;
-           background:#FBF1DD; border-radius:26px; }
-  .trust-mark { width:48px; height:48px; display:flex; align-items:center; justify-content:center;
-                border-radius:16px; background:var(--gold); color:var(--slate); font-size:22px; font-weight:800; }
-  .trust h2 { margin:0 0 8px; font-family:'Baloo 2',cursive; font-size:28px; line-height:1.1; }
-  .trust p { margin:0; color:var(--secondary); font-size:15px; line-height:1.6; }
-  .trust a { display:inline-block; margin-top:13px; color:var(--sage-deep); font-size:14px; font-weight:800; text-decoration:none; }
-  .trust a:hover { text-decoration:underline; }
+  .hero{padding:72px 0 30px; text-align:center; max-width:720px; margin:0 auto}
+  .eyebrow{font-weight:700; letter-spacing:.22em; font-size:12.5px; color:var(--cyan); text-transform:uppercase}
+  h1{font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:clamp(38px,8vw,62px);
+     line-height:1.02; letter-spacing:-.02em; margin:16px 0 0}
+  .hero p{margin:20px auto 0; max-width:500px; color:var(--muted); font-size:18px; line-height:1.55}
 
-  .topnav { position:absolute; top:0; left:0; right:0; z-index:2; display:flex; align-items:center;
-            justify-content:space-between; max-width:1140px; margin:auto; padding:24px 36px; }
-  .topnav .brand { color:var(--slate); font-family:'Baloo 2',cursive; font-size:22px; font-weight:800;
-                   letter-spacing:-.02em; text-decoration:none; }
-  .topnav .brand span { color:var(--gold-deep); }
-  .topnav nav { display:flex; gap:22px; align-items:center; }
-  .topnav nav a { color:var(--sage-deep); font-size:14px; font-weight:800; text-decoration:none; }
-  .topnav nav a:hover { text-decoration:underline; }
-  .journal-link { background:#fff; border-radius:99px; padding:10px 16px; box-shadow:0 2px 10px rgba(47,58,61,.08); }
+  .apps{display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:20px; padding:26px 0 10px}
+  .app{display:flex; flex-direction:column; gap:16px; text-decoration:none; color:inherit;
+    background:linear-gradient(180deg, var(--card), #0f1626);
+    border:1px solid var(--card-edge); border-radius:24px; padding:26px;
+    transition:transform .18s ease, border-color .18s ease, box-shadow .18s ease}
+  .app:hover{transform:translateY(-4px); border-color:#33507a; box-shadow:0 18px 40px rgba(0,0,0,.4)}
+  .app-top{display:flex; align-items:center; gap:16px}
+  .app-icon{width:76px;height:76px;border-radius:18px; flex-shrink:0;
+    box-shadow:0 8px 22px rgba(0,0,0,.5); border:1px solid rgba(255,255,255,.06)}
+  .app-name{font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:22px; line-height:1.15}
+  .app-tag{color:var(--muted); font-size:14.5px; margin-top:3px}
+  .app-desc{color:var(--muted); font-size:15px; line-height:1.55}
+  .app-foot{display:flex; align-items:center; justify-content:space-between; margin-top:2px}
+  .chip{font-size:12.5px; font-weight:700; letter-spacing:.02em; padding:6px 12px; border-radius:99px}
+  .chip.live{background:rgba(53,201,230,.14); color:var(--cyan); border:1px solid rgba(53,201,230,.32)}
+  .chip.soon{background:rgba(109,92,240,.16); color:#b7adff; border:1px solid rgba(109,92,240,.34)}
+  .go{font-weight:700; font-size:14.5px; color:var(--ink); opacity:.85}
+  .app:hover .go{color:var(--cyan); opacity:1}
 
-  footer { padding:34px 24px 40px; text-align:center; font-size:13.5px; font-weight:700; color:var(--secondary); }
-  footer a { color:var(--sage-deep); text-decoration:none; margin:0 8px; }
-  footer a:hover { text-decoration:underline; }
+  footer{margin-top:auto; padding:48px 0 40px; text-align:center; color:var(--muted); font-size:13.5px}
+  footer a{color:var(--muted); text-decoration:none}
+  footer a:hover{color:var(--ink)}
 
-  @media (max-width: 860px) {
-    .topnav { padding:18px 20px; }
-    .topnav nav a:not(.journal-link) { display:none; }
-    .hero { background:var(--cream); min-height:0; }
-    .hero-inner { padding:56px 24px 8px; }
-    .hero-copy { max-width:420px; margin:0 auto; text-align:center; }
-    .icon { margin-left:auto; margin-right:auto; }
-    h1 { font-size:46px; }
-    .hero-img-mobile { display:block; width:100%; max-width:640px; margin:8px auto 0; }
-    .trust { width:calc(100% - 32px); grid-template-columns:1fr; gap:14px; padding:28px 24px; }
-    .trust-mark { width:42px; height:42px; }
+  @media (max-width:560px){
+    .hero{padding:52px 0 18px}
+    .app-icon{width:64px;height:64px}
   }
 </style>
 </head>
 <body>
-  <header class="topnav">
-    <a class="brand" href="index.html">The <span>Chores</span></a>
-    <nav aria-label="Main navigation"><a href="support.html">Support</a><a class="journal-link" href="blog.html">Family journal&nbsp; →</a></nav>
-  </header>
-  <section class="hero">
-    <div class="hero-inner">
-      <div class="hero-copy">
-        <div class="icon">C</div>
-        <h1><span class="the">The</span>Ch<span class="o">✓</span>res</h1>
-        <p class="tagline">One list the whole house can see. Chores get done, kids get paid, nobody has to nag.</p>
-        <span class="soon">Coming soon to the App&nbsp;Store</span>
-      </div>
-      <img class="hero-img-mobile" src="images/hero.jpg"
-           alt="The Chores app on an iPhone: a family's chore list with avatars for each member, checked-off chores, and a gold reward coin.">
-    </div>
-  </section>
-  <section class="trust" aria-labelledby="trust-heading">
-    <div class="trust-mark" aria-hidden="true">♥</div>
-    <div>
-      <h2 id="trust-heading">A small fee keeps the app honest.</h2>
-      <p>We charge a small monthly fee because we do not sell your private family data. Your subscription helps cover hosting, support, and ongoing development so we can keep The Chores functional and sustainable—without ads, data brokers, or trying to get rich from your information.</p>
-      <a href="privacy.html">Read our privacy promise →</a>
-    </div>
-  </section>
+  <div class="wrap">
+    <header class="site">
+      <span class="logo" aria-hidden="true"></span>
+      <span class="brand">ALIEN&nbsp;MEDIA&nbsp;<span>KS</span></span>
+    </header>
+
+    <section class="hero">
+      <div class="eyebrow">Alien Media KS</div>
+      <h1>Check out our apps</h1>
+      <p>Simple, private iPhone apps we actually use ourselves. No ads, no data brokers — your stuff stays yours.</p>
+    </section>
+
+    <main class="apps">
+      <a class="app" href="shiftclock/">
+        <div class="app-top">
+          <img class="app-icon" src="images/shiftclock-icon.png" width="76" height="76"
+               alt="Shift Clock Ultra app icon">
+          <div>
+            <div class="app-name">Shift Clock Ultra</div>
+            <div class="app-tag">Night-shift timecard in tenths</div>
+          </div>
+        </div>
+        <p class="app-desc">Clock in, clock out, see your hours in tenths. Night shifts land on the right day, missed time shows in red, and a quarterly overtime tracker keeps you honest.</p>
+        <div class="app-foot">
+          <span class="chip live">On the App Store</span>
+          <span class="go">Open&nbsp;→</span>
+        </div>
+      </a>
+
+      <a class="app" href="familycalendarconnect/">
+        <div class="app-top">
+          <img class="app-icon" src="images/familycalendar-icon.png" width="76" height="76"
+               alt="Family Calendar Connect app icon">
+          <div>
+            <div class="app-name">Family Calendar Connect</div>
+            <div class="app-tag">One calendar for the whole crew</div>
+          </div>
+        </div>
+        <p class="app-desc">A shared family calendar. Add plans with who's going and a note, and everyone sees the same calendar — dead simple, built to be fun to look at.</p>
+        <div class="app-foot">
+          <span class="chip soon">Coming soon</span>
+          <span class="go">Preview&nbsp;→</span>
+        </div>
+      </a>
+    </main>
+  </div>
+
   <footer>
-    <a href="blog.html">Family journal</a> · <a href="privacy.html">Privacy</a> · <a href="support.html">Support</a>
-    <div style="margin-top:10px">© 2026 The Chores</div>
+    © 2026 Alien Media KS · <a href="mailto:support@thechoresapp.net">support@thechoresapp.net</a>
   </footer>
 </body>
 </html>

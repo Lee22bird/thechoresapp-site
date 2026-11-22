@@ -3,83 +3,155 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Shift Clock — Download &amp; Support</title>
-<meta name="description" content="Shift Clock is a personal time clock for shift workers: hours in tenths, night shifts on the right day, missed time and a quarterly overtime tracker.">
+<title>Shift Clock Ultra — night-shift timecard in tenths</title>
+<meta name="description" content="Shift Clock Ultra is a private time clock for shift workers. Clock in and out, hours in tenths, night shifts counted on the right day, and a quarterly overtime tracker. iPhone and Android.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://thechoresapp.net/shiftclock/">
 <link rel="icon" href="icon.png">
 <link rel="apple-touch-icon" href="icon.png">
+<meta property="og:title" content="Shift Clock Ultra">
+<meta property="og:description" content="Night-shift timecard in tenths. Clock in, clock out, see exactly what to enter.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://thechoresapp.net/shiftclock/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600;700&family=Fredoka:wght@600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#05090f; --bg2:#0a141c; --card:#0f1b26; --edge:#1c2f3e;
+    --ink:#eaf6fb; --muted:#93aab8; --cyan:#2bc7e6; --cyan-deep:#0a3a47;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{
+    background:
+      radial-gradient(1000px 560px at 80% -6%, rgba(43,199,230,.18), transparent 60%),
+      linear-gradient(180deg, var(--bg2), var(--bg));
+    color:var(--ink); font-family:'Inter',system-ui,sans-serif; min-height:100svh;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{width:100%; max-width:1000px; margin:0 auto; padding:0 24px}
+  a.back{display:inline-flex; gap:7px; align-items:center; margin-top:26px;
+    color:var(--muted); text-decoration:none; font-size:14px; font-weight:600}
+  a.back:hover{color:var(--ink)}
+
+  .hero{display:grid; grid-template-columns:auto 1fr; gap:26px; align-items:center; padding:36px 0 22px}
+  .hero-icon{width:112px;height:112px;border-radius:26px;
+    box-shadow:0 14px 40px rgba(43,199,230,.28); border:1px solid rgba(255,255,255,.07)}
+  h1{font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:clamp(32px,6vw,46px); line-height:1.04; letter-spacing:-.02em}
+  .tag{color:var(--muted); font-size:18px; margin-top:8px; font-weight:500}
+
+  .downloads{display:flex; flex-wrap:wrap; gap:12px; align-items:center; margin-top:18px}
+  .store{display:inline-flex; align-items:center; gap:9px; font-weight:700; font-size:16px; text-decoration:none;
+    padding:14px 22px; border-radius:14px}
+  .store.ios{background:var(--cyan); color:#042; box-shadow:0 10px 26px rgba(43,199,230,.3)}
+  .store.android{background:transparent; color:var(--cyan); border:1px solid rgba(43,199,230,.5)}
+  .store:hover{filter:brightness(1.08)}
+  .meta{color:var(--muted); font-size:13.5px; margin-top:10px; font-weight:500}
+
+  .shots{display:flex; gap:16px; overflow-x:auto; padding:22px 0 8px; scroll-snap-type:x mandatory}
+  .shots img{width:230px; border-radius:22px; border:1px solid var(--edge); scroll-snap-align:start; flex-shrink:0}
+
+  h2{font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:26px; margin:40px 0 16px}
+  .features{display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:16px}
+  .feature{background:var(--card); border:1px solid var(--edge); border-radius:18px; padding:20px}
+  .feature h3{font-size:16px; margin-bottom:6px; color:var(--cyan)}
+  .feature p{color:var(--muted); font-size:14.5px; line-height:1.55}
+
+  .card{background:var(--card); border:1px solid var(--edge); border-radius:20px; padding:24px 26px; margin-top:18px}
+  .card h3{font-size:17px; margin:0 0 6px; color:var(--cyan); font-family:'Space Grotesk',sans-serif}
+  .card p, .card li{color:var(--muted); font-size:15px; line-height:1.62}
+  .card ol{margin:10px 0 2px 20px}
+  .card li{margin-bottom:6px}
+  .card + .card{margin-top:14px}
+  .card a{color:var(--cyan); text-decoration:none; font-weight:700}
+  .card a:hover{text-decoration:underline}
+
+  .qa h3{font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:17px; color:var(--ink); margin:20px 0 6px}
+  .qa p{color:var(--muted); font-size:15px; line-height:1.62; margin-bottom:4px}
+  .note{color:var(--muted); font-size:13.5px; margin-top:22px; padding:16px 18px; background:var(--card); border:1px solid var(--edge); border-radius:14px; line-height:1.6}
+
+  footer{padding:46px 0 40px; text-align:center; color:var(--muted); font-size:13.5px}
+  footer a{color:var(--muted); text-decoration:none; margin:0 8px}
+  footer a:hover{color:var(--ink)}
+
+  @media (max-width:620px){
+    .hero{grid-template-columns:1fr; text-align:center; gap:18px}
+    .hero-icon{margin:0 auto; width:96px; height:96px}
+    .downloads{justify-content:center}
+  }
+</style>
 </head>
 <body>
-<main>
-  <div class="brand">
-    <img src="icon.png" alt="" width="64" height="64">
-    <h1>Shift <span class="teal">Clock</span></h1>
-  </div>
-  <p class="lede">A personal time clock for shift workers, made for 3rd shift. Hours are kept in tenths,
-  night shifts count toward the right day, and the number you see is the number you enter at work.</p>
+  <div class="wrap">
+    <a class="back" href="../">← Alien Media KS</a>
 
-  <div class="card" id="download">
-    <h2>Download</h2>
-    <div class="buttons">
-      <a class="button" href="https://apps.apple.com/app/id6827797859">iPhone · App Store</a>
-      <a class="button" href="ShiftClock.apk" download>Android · Download APK</a>
+    <header class="hero">
+      <img class="hero-icon" src="icon.png" width="112" height="112" alt="Shift Clock Ultra icon">
+      <div>
+        <h1>Shift Clock Ultra</h1>
+        <p class="tag">Night-shift timecard in tenths. Clock in, clock out, see exactly what to enter.</p>
+        <div class="downloads">
+          <a class="store ios" href="https://apps.apple.com/us/app/shift-clock-ultra/id6827797859">iPhone · App Store</a>
+          <a class="store android" href="ShiftClock.apk" download>Android · Download APK</a>
+        </div>
+        <div class="meta">Free · iPhone (App Store) and Android 8+ (APK, v1.1, 2.7 MB)</div>
+      </div>
+    </header>
+
+    <div class="shots">
+      <img src="../images/shiftclock/1-clock.png" alt="Live clock-in counter in tenths of an hour" loading="lazy">
+      <img src="../images/shiftclock/2-calendar.png" alt="Monthly calendar with hours worked each day" loading="lazy">
+      <img src="../images/shiftclock/4-overtime.png" alt="Quarterly overtime tracker" loading="lazy">
+      <img src="../images/shiftclock/5-pdf.png" alt="Printable monthly timesheet PDF" loading="lazy">
     </div>
-    <p class="small">Android version 1.1, 2.7 MB, for Android 8 and newer.</p>
-    <h3>Installing on Android</h3>
-    <ol>
-      <li>On your Android phone, tap <strong>Download APK</strong> above.</li>
-      <li>Open the downloaded file. If Android asks, allow your browser to
-      <strong>install unknown apps</strong>, then go back and tap Install.</li>
-      <li>Open Shift Clock and allow notifications so the overtime and clock-out reminders work.</li>
-    </ol>
-    <p class="small">The Android app isn't on Google Play yet. To update it, download and install the
-    new APK the same way; your shifts stay put.</p>
+
+    <h2>What it does</h2>
+    <div class="features">
+      <div class="feature"><h3>Clock in, clock out</h3><p>A live counter in tenths (.1 = 6 minutes), with how long until the next tenth. Unpaid lunch comes off automatically.</p></div>
+      <div class="feature"><h3>Night shifts, right day</h3><p>A shift that crosses midnight counts toward the day it belongs to — a Sunday 10 PM start lands on Monday.</p></div>
+      <div class="feature"><h3>See what to enter</h3><p>A monthly calendar shows hours on every day, with missed time in red when you clock in late or leave early.</p></div>
+      <div class="feature"><h3>Overtime tracker</h3><p>Daily overtime at 1.5× and 2×, plus a quarterly tracker that notifies you when you hit your cap.</p></div>
+      <div class="feature"><h3>Monthly timesheet</h3><p>A one-page printable PDF with in and out times for every day — save to Files, print or share.</p></div>
+      <div class="feature"><h3>Private by design</h3><p>No account and no ads. Your hours stay on your phone (and your own iCloud on iPhone). Optional Face ID lock.</p></div>
+    </div>
+
+    <h2>Get it on Android</h2>
+    <div class="card">
+      <p>The Android app isn't on Google Play yet — install it directly:</p>
+      <ol>
+        <li>On your Android phone, tap <strong><a href="ShiftClock.apk" download>Download APK</a></strong>.</li>
+        <li>Open the downloaded file. If Android asks, allow your browser to <strong>install unknown apps</strong>, then go back and tap Install.</li>
+        <li>Open Shift Clock and allow notifications so the overtime and clock-out reminders work.</li>
+      </ol>
+      <p style="margin-top:8px">To update later, download and install the new APK the same way — your shifts stay put.</p>
+    </div>
+
+    <h2>Common questions</h2>
+    <div class="qa">
+      <h3>Where is my data kept?</h3>
+      <p>On your phone. On iPhone it's also in your own private iCloud if you're signed in, so it carries over to a new phone. There's no account and nobody else can see it. See the <a href="privacy.html" style="color:var(--cyan)">privacy policy</a>.</p>
+      <h3>How are hours rounded?</h3>
+      <p>Worked time is the time between your punches minus the unpaid lunch, rounded to the nearest .1 (6 minutes). You can switch to always rounding up or down in Settings › Time.</p>
+      <h3>What's the red number on the calendar?</h3>
+      <p>Missed time: how late you clocked in plus how early you clocked out, compared with the shift set in Settings. It's the leave you'd need to put in. Tap the day twice to see how it was figured.</p>
+      <h3>How does the overtime tracker count?</h3>
+      <p>It adds up overtime hours for the current quarter (quarters start January 1, April 1, July 1 and October 1) and notifies you once when you reach your cap — 128 hours unless you change it in Settings.</p>
+      <h3>I clocked in by mistake.</h3>
+      <p>Tap <strong>Undo</strong> right after, or tap the "Clocked in" button and choose Delete clock-in. Any day can be changed later from the calendar with Edit.</p>
+      <h3>How do I move to a new phone?</h3>
+      <p>On iPhone, sign in to the same iCloud account and your shifts come with you. On any phone, use Settings › Back up, then Restore from backup on the new phone. Backups work between iPhone and Android, so you can switch either way.</p>
+    </div>
+
+    <h2>Support</h2>
+    <div class="card">
+      <p>Questions, a bug, or a feature idea? Email <a href="mailto:support@thechoresapp.net?subject=Shift%20Clock">support@thechoresapp.net</a> and we'll get back to you.</p>
+    </div>
+
+    <div class="note">Shift Clock Ultra is a personal tracker — it isn't connected to your employer's timekeeping or payroll, so always check its numbers against your pay stub. Read our <a href="privacy.html" style="color:var(--cyan)">privacy policy</a>.</div>
   </div>
 
-  <div class="card">
-    <h2>Get help</h2>
-    <p>Something not working, or an idea for the app? Email us and put "Shift Clock" in the subject.</p>
-    <a class="email" href="mailto:support@thechoresapp.net?subject=Shift%20Clock">support@thechoresapp.net</a>
-  </div>
-
-  <h2>Common questions</h2>
-
-  <h3>Where is my data kept?</h3>
-  <p>On your phone. On iPhone it's also in your own private iCloud if you're signed in, so it carries
-  over to a new phone. There's no account and nobody else can see it. See the
-  <a href="privacy.html">privacy policy</a>.</p>
-
-  <h3>How are hours rounded?</h3>
-  <p>Worked time is the time between your punches minus the unpaid lunch, rounded to the nearest .1
-  (6 minutes). You can switch to always rounding up or down in Settings › Time.</p>
-
-  <h3>What's the red number on the calendar?</h3>
-  <p>Missed time: how late you clocked in plus how early you clocked out, compared with the shift set
-  in Settings. It's the leave you'd need to put in. Tap the day twice to see how it was figured.</p>
-
-  <h3>How does the overtime tracker count?</h3>
-  <p>It adds up overtime hours for the current quarter (quarters start January 1, April 1, July 1 and
-  October 1) and notifies you once when you reach your cap, 128 hours unless you change it in Settings.</p>
-
-  <h3>I clocked in by mistake.</h3>
-  <p>Tap <strong>Undo</strong> right after, or tap the "Clocked in" button and choose Delete clock-in.
-  Any day can be changed later from the calendar with Edit.</p>
-
-  <h3>How do I move to a new phone?</h3>
-  <p>On iPhone, sign in to the same iCloud account and your shifts come with you. On any phone, use
-  Settings › Back up, then Restore from backup on the new phone. Backups work between iPhone and
-  Android, so you can switch either way.</p>
-
-  <h3>How do I delete my data?</h3>
-  <p>Delete the app. On iPhone, to remove the iCloud copy as well, go to Settings › your name › iCloud ›
-  Manage Storage, choose Shift Clock, and delete its data.</p>
-
-  <p class="note">Shift Clock is a personal tracker. It isn't connected to your employer's timekeeping
-  or payroll, so always check its numbers against your pay stub.</p>
-
-  <footer><a href="privacy.html">Privacy Policy</a></footer>
-</main>
+  <footer>
+    © 2026 Alien Media KS · <a href="../">Our apps</a> · <a href="privacy.html">Privacy</a> · <a href="mailto:support@thechoresapp.net">Support</a>
+  </footer>
 </body>
 </html>
