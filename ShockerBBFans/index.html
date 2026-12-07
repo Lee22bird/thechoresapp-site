@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Shocker Basketball Fans</title>
+<meta name="description" content="An unofficial Wichita State men's basketball fan app: schedule, live play-by-play, box scores, American Conference power ratings, NCAA Tournament odds, roster and injuries.">
+<meta name="theme-color" content="#27251F">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Shocker Fans">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="drawer">
+    <span></span><span></span><span></span>
+  </button>
+  <button class="back-btn" id="backBtn" aria-label="Back" hidden>‹</button>
+  <h1 id="title">Home</h1>
+</header>
+
+<div class="scrim" id="scrim" hidden></div>
+<nav class="drawer" id="drawer" aria-label="Sections">
+  <div class="drawer-head">
+    <div class="brand">SHOCKER BASKETBALL FANS</div>
+    <div class="brand-sub">Wichita State men's basketball</div>
+    <div class="brand-rec" id="drawerRecord"></div>
+  </div>
+  <ul id="navList"></ul>
+  <p class="disclaimer">Unofficial fan app. Data from ESPN.<br>Not affiliated with Wichita State or ESPN.</p>
+</nav>
+
+<main id="view" aria-live="polite"></main>
+
+<noscript><p class="pad">This app needs JavaScript turned on.</p></noscript>
+<script src="app.js"></script>
+</body>
+</html>
