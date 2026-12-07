@@ -135,6 +135,20 @@ function parseNews(v) {
   }));
 }
 
+// When ESPN last published Bracketology: pageContent.publishedAt ("12/1/2026 7:45"), else the latest seed-history date.
+function bracketDate(v, history) {
+  const m = /^(\d{1,2})\/(\d{1,2})\/(\d{4})/.exec(String(at(v, 'pageContent', 'publishedAt') || ''));
+  if (m) return new Date(+m[3], +m[1] - 1, +m[2], 12);
+  return history.length ? history[history.length - 1].date : null;
+}
+function updatedText(d) {
+  if (!d) return '';
+  const today = new Date(); today.setHours(12, 0, 0, 0);
+  const days = Math.round((today - d) / 864e5);
+  const ago = days <= 0 ? 'today' : days === 1 ? 'yesterday' : `${days} days ago`;
+  return `ESPN updated ${d.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' })} (${ago})`;
+}
+
 function parseBracket(v) {
   if (!v) return null;
   const teams = arr(v.allTeams);
@@ -142,6 +156,7 @@ function parseBracket(v) {
   const history = Object.entries((us && us.seedHistory) || {}).map(([k, x]) => ({
     date: new Date(k), seed: x.seed ?? null, firstFourOut: !!x.firstFourOut, nextFourOut: !!x.nextFourOut,
   })).filter((h) => !isNaN(h.date)).sort((a, b) => a.date - b.date);
+  history.forEach((h) => { h.date = new Date(h.date.getUTCFullYear(), h.date.getUTCMonth(), h.date.getUTCDate(), 12); });
   history.forEach((h) => { h.label = h.seed != null ? String(h.seed) : h.firstFourOut ? '1st 4 out' : h.nextFourOut ? 'Next 4 out' : 'Out'; });
 
   let bubble = null;
@@ -167,7 +182,7 @@ function parseBracket(v) {
   }
   const best = us && us.bestPlayer;
   const b = {
-    published: at(v, 'pageContent', 'publishedAt') || '', fieldSize: teams.length,
+    updated: bracketDate(v, history), fieldSize: teams.length,
     seed: seed ?? (history.length ? history[history.length - 1].seed : null),
     region, pod, opponent, oppSeed, playIn, playInCity, playInDate,
     isAutoBid: !!(us && us.isProjectedAQ), bubble, history,
@@ -502,7 +517,7 @@ function viewHome(el) {
     const b = S.bracket;
     h += `<a class="card" href="#tournament" style="display:block;text-decoration:none;color:inherit"><h2>NCAA Tournament</h2><div class="row">
       <div><div class="big">${percent(S.odds.total)}</div><div class="dim">chance to make the field</div></div>
-      ${b ? `<div class="r"><div class="dim small">Bracketology</div><div class="bold" style="font-size:20px">${esc(b.headline)}</div><div class="dim small">${esc(b.region || '')}</div></div>` : ''}</div>
+      ${b ? `<div class="r"><div class="dim small">Bracketology</div><div class="bold" style="font-size:20px">${esc(b.headline)}</div><div class="dim small">${esc(b.region || '')}</div>${b.updated ? `<div class="dim tiny">Updated ${esc(shortDate(b.updated))}</div>` : ''}</div>` : ''}</div>
       <div class="gold small" style="margin-top:8px">Fan-model estimate plus ESPN Bracketology ›</div></a>`;
   }
   if (last) {
@@ -670,14 +685,15 @@ function viewTournament(el) {
     <div class="dim tiny">${o.sims.toLocaleString()} simulated seasons</div></div>`;
   if (b) {
     h += `<div class="card"><h2>ESPN Bracketology</h2><div style="font-size:28px;font-weight:800">${esc(b.headline)}
-      ${b.seed != null ? `<span class="dim" style="font-size:16px;font-weight:400">${b.isAutoBid ? 'auto bid' : 'at-large'}</span>` : ''}</div>`;
+      ${b.seed != null ? `<span class="dim" style="font-size:16px;font-weight:400">${b.isAutoBid ? 'auto bid' : 'at-large'}</span>` : ''}</div>
+      ${b.updated ? `<div class="small line" style="margin-bottom:6px">${esc(updatedText(b.updated))}</div>` : ''}`;
     if (b.region) h += `<div class="row"><span class="dim">Region</span><b>${esc([b.region, b.pod].filter(Boolean).join(' · first weekend in '))}</b></div>`;
     if (b.opponent && b.oppSeed != null) h += `<div class="row"><span class="dim">First-round opponent</span><b>No. ${esc(b.oppSeed)} ${esc(b.opponent)}</b></div>`;
     if (b.playIn) h += `<div class="row"><span class="dim">Opening round</span><b class="r">vs ${esc(b.playIn)}${b.playInCity ? ' in ' + esc(b.playInCity) : ''}${b.playInDate ? ', ' + esc(b.playInDate) : ''}</b></div>`;
     if (b.bestPlayer) h += `<div class="row"><span class="dim">ESPN's top Shocker</span><b class="r">${esc(b.bestPlayer)}</b></div>`;
     if (b.history.length) h += `<div class="dim small bold" style="margin-top:8px">Seed history</div><div class="chips">` +
       b.history.map((x) => `<div class="chip"><div class="s ${x.seed != null ? 'gold' : 'dim'}">${esc(x.label)}</div><div class="dim tiny">${esc(shortDate(x.date))}</div></div>`).join('') + `</div>`;
-    h += `<div class="dim tiny">Updated ${esc(b.published)} · ${b.fieldSize}-team projected field</div></div>`;
+    h += `<div class="dim tiny">${b.fieldSize}-team projected field · Joe Lunardi's projection, usually updated weekly</div></div>`;
   }
   h += `<div class="card method"><h2>How the fan model works</h2><ol>
     <li>Each remaining game gets a win chance from the gap between the teams' ESPN BPI ratings, plus about 3 points for home court.</li>
