@@ -21,7 +21,7 @@ const SECTIONS = [
 
 const S = {
   games: [], roster: [], coach: null, polls: [], ratings: [], bpiByTeam: {},
-  bpiRank: '', sorRank: '', odds: null, bracket: null, news: [], preview: null,
+  bpiRank: '', sorRank: '', odds: null, bracket: null, news: [], preview: null, lines: {},
   confIds: new Set(), season: 2027, loaded: false, loading: false, error: null, lastLoad: 0,
 };
 
@@ -183,6 +183,35 @@ function scoreboardURL(date) {
   return `${SITE}/scoreboard?dates=${parts.year}${parts.month}${parts.day}&groups=50&limit=400`;
 }
 
+// A betting line from an ESPN odds or pickcenter entry.
+function oddsFrom(o) {
+  if (!o) return null;
+  const details = typeof o.details === 'string' && o.details.trim() ? o.details.trim() : null;
+  const overUnder = num(o.overUnder);
+  if (!details && overUnder == null) return null;
+  return { details, overUnder, provider: at(o, 'provider', 'name') || null };
+}
+const lineText = (l) => [l.details && `Spread ${l.details}`, l.overUnder != null && `O/U ${l.overUnder}`].filter(Boolean).join(' · ');
+
+// After a game: did the Shockers cover, and did the total go over?
+function lineResult(s) {
+  const l = s.line;
+  if (!l || s.state !== 'post' || s.wsuScore == null || s.oppScore == null) return null;
+  const margin = s.wsuScore - s.oppScore, total = s.wsuScore + s.oppScore;
+  let wsuSpread = null;
+  const m = /^(\S+)\s+([+-]?\d+(?:\.\d+)?)$/.exec(l.details || '');
+  if (m) {
+    const who = m[1].toUpperCase(), pts = parseFloat(m[2]);
+    if (who === String(s.wsuAbbr).toUpperCase()) wsuSpread = pts;
+    else if (who === String(s.oppAbbr).toUpperCase()) wsuSpread = -pts;
+  } else if (/^(EVEN|PK|PICK)/i.test(l.details || '')) wsuSpread = 0;
+  let ats = null;
+  if (wsuSpread != null) { const x = margin + wsuSpread; ats = x > 0 ? 'Covered' : x < 0 ? "Didn't cover" : 'Push'; }
+  let ou = null;
+  if (l.overUnder != null) ou = `${total > l.overUnder ? 'Over' : total < l.overUnder ? 'Under' : 'Push'} (${total})`;
+  return { ats, ou };
+}
+
 function parsePreview(board, gameId) {
   const ev = arr(board && board.events).find((e) => e.id === gameId);
   if (!ev) return null;
@@ -212,8 +241,9 @@ const TEAM_STATS = [
 
 function parseSummary(v) {
   const s = { state: 'pre', status: '', wsuIsHome: true, wsuAbbr: 'WICH', oppAbbr: '', wsuScore: null, oppScore: null,
-    plays: [], wsuWinProb: null, boxes: [], wsuLines: [], oppLines: [], teamStats: [] };
+    plays: [], wsuWinProb: null, boxes: [], wsuLines: [], oppLines: [], teamStats: [], line: null };
   const comp = at(v, 'header', 'competitions', 0) || {};
+  s.line = oddsFrom(at(v, 'pickcenter', 0)) || oddsFrom(at(comp, 'odds', 0));
   const type = at(comp, 'status', 'type') || {};
   s.state = type.state || 'pre';
   s.status = type.shortDetail || type.detail || '';
@@ -352,8 +382,19 @@ async function loadAll() {
     if (bpi[TEAM]) { const m = statsMap(bpi[TEAM]); S.bpiRank = at(m, 'bpirank', 'displayValue') || ''; S.sorRank = at(m, 'sorrank', 'displayValue') || ''; }
     S.ratings = entries.map((e) => parseRating(e, bpi[at(e, 'team', 'id')])).sort((a, b) => (b.bpi ?? -99) - (a.bpi ?? -99));
     S.odds = computeOdds();
+    // Lines come out a day or two before tip-off, so check the scoreboards for the next week of games.
+    const soon = S.games.filter((g) => !g.isFinal && g.date - Date.now() < 8 * 864e5);
+    const urls = [...new Set(soon.map((g) => scoreboardURL(g.date)))];
+    const boards = await Promise.all(urls.map(tryGet));
+    const ours = new Set(S.games.map((g) => g.id));
+    S.lines = {};
+    for (const b of boards) for (const ev of arr(b && b.events)) {
+      const l = ours.has(ev.id) && oddsFrom(at(ev, 'competitions', 0, 'odds', 0));
+      if (l) S.lines[ev.id] = l;
+    }
     const g = liveGame() || nextGame();
-    S.preview = g ? parsePreview(await tryGet(scoreboardURL(g.date)), g.id) : null;
+    const gi = g ? urls.indexOf(scoreboardURL(g.date)) : -1;
+    S.preview = g ? parsePreview(gi >= 0 ? boards[gi] : await tryGet(scoreboardURL(g.date)), g.id) : null;
     S.loaded = true; S.lastLoad = Date.now();
   } finally {
     S.loading = false;
@@ -495,13 +536,14 @@ function scheduleRow(g) {
   const sub = g.state === 'pre'
     ? [g.isNeutral ? g.venue : null, timeOf(g.date), g.tv].filter(Boolean).join(' · ')
     : [g.isNeutral ? g.venue : null, g.tv].filter(Boolean).join(' · ');
+  const line = !g.isFinal && S.lines[g.id];
   const right = g.isLive ? `<span class="badge live-badge">LIVE</span> <span class="res num">${g.wsuScore ?? 0}-${g.oppScore ?? 0}</span>`
     : g.result ? `<span class="res ${g.won ? 'green' : 'red'}">${esc(g.result)}</span>`
     : p != null ? `<span class="gold num" style="font-size:18px">${percent(p)}</span>` : '';
   return `<a class="item" id="g-${esc(g.id)}" href="#game/${esc(g.id)}">
     <div class="date"><div class="m">${esc(g.date.toLocaleDateString('en-US', { month: 'short' }))}</div><div class="d num">${g.date.getDate()}</div></div>
     <div class="grow"><div><span class="dim">${esc(g.siteWord)}</span> <span class="bold">${esc(g.opponent)}</span>${isConf(g) ? '<span class="badge">AAC</span>' : ''}</div>
-    <div class="dim small">${esc(sub)}</div></div>${right}<span class="chev">›</span></a>`;
+    <div class="dim small">${esc(sub)}</div>${line ? `<div class="small line">${esc(lineText(line))}</div>` : ''}</div>${right}<span class="chev">›</span></a>`;
 }
 
 function viewSchedule(el) {
@@ -513,7 +555,7 @@ function viewSchedule(el) {
     months[months.length - 1].games.push(g);
   }
   el.innerHTML = months.map((m) => `<div class="section-title">${esc(m.key)}</div><div class="list">${m.games.map(scheduleRow).join('')}</div>`).join('')
-    + `<p class="dim small">Win chances are this app's estimate from ESPN's BPI ratings, with about 3 points for home court.</p>`;
+    + `<p class="dim small">Win chances are this app's estimate from ESPN's BPI ratings, with about 3 points for home court. Betting lines come from ESPN and show up a day or two before each game.</p>`;
   const target = liveGame() || nextGame();
   if (target && !ui.scrolledSchedule) {
     ui.scrolledSchedule = true;
@@ -557,6 +599,15 @@ function viewGame(el, id, opts = {}) {
     if (s.state === 'in' && s.wsuWinProb != null) {
       h += `<div class="card"><h2>Win probability</h2><div class="wp"><div style="width:${(s.wsuWinProb * 100).toFixed(1)}%"></div></div>
         <div class="row small"><b>WICH ${percent(s.wsuWinProb)}</b><span class="dim">${esc(s.oppAbbr)} ${percent(1 - s.wsuWinProb)}</span></div></div>`;
+    }
+    if (s.line) {
+      const r = lineResult(s);
+      h += `<div class="card"><h2>${s.state === 'post' ? 'Closing line' : 'Betting line'}</h2>
+        ${s.line.details ? `<div class="row"><span class="l">Spread</span><b class="num">${esc(s.line.details)}</b></div>` : ''}
+        ${s.line.overUnder != null ? `<div class="row"><span class="l">Over/under</span><b class="num">${s.line.overUnder}</b></div>` : ''}
+        ${r && r.ats ? `<div class="row"><span class="l">Shockers vs spread</span><b class="${r.ats === 'Covered' ? 'green' : r.ats === 'Push' ? '' : 'red'}">${esc(r.ats)}</b></div>` : ''}
+        ${r && r.ou ? `<div class="row"><span class="l">Total</span><b class="num">${esc(r.ou)}</b></div>` : ''}
+        <div class="dim tiny">${esc(s.line.provider || 'Sportsbook')} via ESPN</div></div>`;
     }
     h += `<div class="seg" role="tablist">${['Play-by-Play', 'Box Score', 'Team Box'].map((t, i) =>
       `<button role="tab" aria-selected="${ui.gameTab === i}" class="${ui.gameTab === i ? 'on' : ''}" data-tab="${i}">${t}</button>`).join('')}</div>`;
